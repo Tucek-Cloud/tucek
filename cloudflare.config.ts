@@ -5,6 +5,7 @@ export default defineConfig({
     name: 'tucek',
     compatibilityDate: '2026-12-17',
     entrypoint: '@astrojs/cloudflare/entrypoints/server',
+    domains: ['tucekautoservis.cz', 'www.tucekautoservis.cz'],
     env: {
       ASSETS: bindings.assets(),
     },

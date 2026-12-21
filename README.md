@@ -66,7 +66,7 @@ JSON-LD `AutoRepair` (adresa, GPS, otevírací doba, telefony, IČO/DIČ, oblast
    - **Deploy command:** `npx cf deploy --prebuilt`
 3. V **Settings → Variables and Secrets** přidat jako typ **Secret** (přežijí další deploye):
    `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL`.
-4. Připojit doménu v **Settings → Domains & Routes**.
+4. Domény jsou v `cloudflare.config.ts` (`domains`) a připojí se při deployi – v DNS pro ně nesmí být jiné A/AAAA/CNAME záznamy.
 
 Ruční nasazení z počítače: `npx cf deploy`.
 
