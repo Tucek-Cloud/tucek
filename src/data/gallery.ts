@@ -1,23 +1,23 @@
 import type { ImageMetadata } from 'astro';
 import motorDetail from '../assets/placeholder/motor-detail.jpg';
-import mechanikDetail from '../assets/placeholder/portrait-pracovnik.png';
-import vykupProdej from '../assets/placeholder/Vykup-Prodej.png';
-import geometrie from '../assets/placeholder/geometrie-auto.png';
-import svUpravy from '../assets/placeholder/SV-Upravy.png';
-import pdr1 from '../assets/placeholder/PDR1.png';
-import pdr2 from '../assets/placeholder/PDR2.png';
-import servisniKnizka from '../assets/placeholder/Zápis do ERWIN a servisní knížky.png';
-import predOpravou from '../assets/placeholder/neporavene-auto.png';
-import poOprave from '../assets/placeholder/opravene-auto.png';
-import rozbiteAuto from '../assets/placeholder/rozbite-auto.png';
-import cipovani from '../assets/placeholder/čipovani-auta.png';
-import vymenaOleje from '../assets/placeholder/vymena-oleje.png';
-import dilna from '../assets/placeholder/dílna-V2.png';
-import galerie1 from '../assets/placeholder/Galerie1.png';
-import galerie2 from '../assets/placeholder/Galerie2.png';
-import galerie3 from '../assets/placeholder/Galerie3.png';
-import galerie4 from '../assets/placeholder/Galerie4.png';
-import wc from '../assets/placeholder/wc.png';
+import mechanikDetail from '../assets/placeholder/portrait-pracovnik.jpg';
+import vykupProdej from '../assets/placeholder/Vykup-Prodej.jpg';
+import geometrie from '../assets/placeholder/geometrie-auto.jpg';
+import svUpravy from '../assets/placeholder/SV-Upravy.jpg';
+import pdr1 from '../assets/placeholder/PDR1.jpg';
+import pdr2 from '../assets/placeholder/PDR2.jpg';
+import servisniKnizka from '../assets/placeholder/Zápis do ERWIN a servisní knížky.jpg';
+import predOpravou from '../assets/placeholder/neporavene-auto.jpg';
+import poOprave from '../assets/placeholder/opravene-auto.jpg';
+import rozbiteAuto from '../assets/placeholder/rozbite-auto.jpg';
+import cipovani from '../assets/placeholder/čipovani-auta.jpg';
+import vymenaOleje from '../assets/placeholder/vymena-oleje.jpg';
+import dilna from '../assets/placeholder/dílna-V2.jpg';
+import galerie1 from '../assets/placeholder/Galerie1.jpg';
+import galerie2 from '../assets/placeholder/Galerie2.jpg';
+import galerie3 from '../assets/placeholder/Galerie3.jpg';
+import galerie4 from '../assets/placeholder/Galerie4.jpg';
+import wc from '../assets/placeholder/wc.jpg';
 
 /**
  * TODO: nahradit reálnými fotkami klienta (vložit do src/assets/gallery/ a upravit importy).
