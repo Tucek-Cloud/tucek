@@ -2,7 +2,7 @@
 title: Autoelektrika
 short: Autoelektrika
 teaser: Hledání a oprava elektrických závad, baterie, startování, dobíjení a osvětlení.
-description: Autoelektrika v Malešovicích u Brna – opravy elektroinstalace, kontrola baterie, startování a dobíjení, osvětlení. Specializace BMW a VW.
+description: Autoelektrika v Malešovicích u Brna – opravy elektroinstalace, kontrola baterie, startování a dobíjení, osvětlení. Specializace na VW Group.
 order: 7
 image: ../../assets/placeholder/autoelektrika.jpg
 imageAlt: Startovací kabely připojené v motorovém prostoru automobilu

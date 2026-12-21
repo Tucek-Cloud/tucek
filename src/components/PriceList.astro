@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+
+const prices = [
+  { service: 'Servis a pravidelná údržba', price: 'od 650 Kč' },
+  { service: 'Opravy automobilů', price: 'od 650 Kč' },
+  { service: 'Pneuservis', price: 'od 700 Kč' },
+  { service: 'Diagnostika a autoelektrika', price: 'od 500 Kč' },
+  { service: 'Servis klimatizace', price: '500 Kč za použití přístroje + spotřebované chladivo a dezinfekce' },
+  { service: 'Geometrie náprav', price: 'od 1 500 Kč' },
+  { service: 'Dekarbonizace', price: 'od 1 500 Kč' },
+  { service: 'Dynamická výměna oleje', price: 'od 2 000 Kč' },
+  { service: 'PDR', price: 'dle poškození' },
+  { service: 'Výkup a prodej', price: 'dle vozidla' },
+  { service: 'Zápis do ERWIN a servisní knížky', price: 'součást servisu' },
+  { service: 'Klempířské a lakýrnické práce', price: 'dle škody' },
+  { service: 'Pojistné události', price: 'dle škody' },
+  { service: 'Software motoru a převodovky', price: 'od 1 000 Kč' },
+];
+---
+
+<section id="cenik" class="relative overflow-hidden bg-ink-900 py-24 lg:py-28" aria-labelledby="cenik-title">
+  <div class="container-site">
+    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow" data-reveal>Ceník služeb</p>
+        <h2 id="cenik-title" class="mt-5 text-[clamp(2rem,4vw,3.25rem)]" data-reveal style="--reveal-delay: 80">
+          Přehledné ceny. <span class="text-brand-500">Bez překvapení.</span>
+        </h2>
+      </div>
+      <a href="#objednat" class="btn btn-ghost self-start md:self-auto" data-reveal style="--reveal-delay: 150">
+        Objednat termín <Icon name="arrow" class="arrow" />
+      </a>
+    </div>
+
+    <dl class="mt-14 grid gap-x-12 md:grid-cols-2 lg:mt-16">
+      {prices.map(({ service, price }) => (
+        <div class="flex flex-col gap-1 border-b border-white/10 py-5 sm:flex-row sm:justify-between sm:gap-6" data-reveal="fade">
+          <dt class="text-steel-100">{service}</dt>
+          <dd class="text-sm font-semibold text-white sm:max-w-[50%] sm:text-right">{price}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 text-sm leading-relaxed text-steel-400">Ceny jsou orientační. Konečnou cenu upřesníme podle rozsahu prací.</p>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import mechanic from '../assets/placeholder/mechanik-pod-autem.jpg';
+import mechanic from '../assets/placeholder/why-us-2.jpg';
 import Icon from './Icon.astro';
 import type { IconName } from './Icon.astro';
 
@@ -43,8 +43,8 @@ const pillars: { icon: IconName; title: string; text: string }[] = [
         <div class="crop-marks mt-10 hidden aspect-[4/3] lg:block" data-reveal="clip">
           <Image
             src={mechanic}
-            alt="Mechanik pracuje pod automobilem"
-            widths={[480, 720, 960]}
+            alt="Cedule Autoservis Petr Tuček na budově dílny"
+            widths={[480, 720, 1024]}
             sizes="(min-width: 1024px) 35vw, 100vw"
             quality={65}
             class="h-full w-full object-cover"

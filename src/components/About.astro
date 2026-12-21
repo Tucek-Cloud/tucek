@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import workshop from '../assets/placeholder/dilna-tma.jpg';
-import detail from '../assets/placeholder/mechanik-prace.jpg';
+import workshop from '../assets/placeholder/lide-v-dilne.png';
+import detail from '../assets/placeholder/portrait-pracovnik.png';
 import { site } from '../config/site';
 import Icon from './Icon.astro';
 ---
@@ -12,7 +12,8 @@ import Icon from './Icon.astro';
       <div class="crop-marks aspect-[4/3] sm:aspect-[16/11]" data-reveal="clip">
         <Image
           src={workshop}
-          alt="Interiér dílny s vozem připraveným k servisu"
+          alt="Mechanik pracuje na autě zvednutém v dílně"
+          width={1600}
           widths={[640, 960, 1280, 1600]}
           sizes="(min-width: 1024px) 58vw, 100vw"
           quality={65}
@@ -27,6 +28,8 @@ import Icon from './Icon.astro';
         <Image
           src={detail}
           alt="Mechanik při práci v motorovém prostoru"
+          width={640}
+          height={853}
           widths={[320, 480, 640]}
           sizes="(min-width: 1024px) 20vw, 34vw"
           quality={65}
@@ -44,11 +47,11 @@ import Icon from './Icon.astro';
       <!-- TODO: nahradit skutečným příběhem / představením týmu od klienta -->
       <div class="mt-8 grid gap-5 leading-relaxed text-steel-200" data-reveal style="--reveal-delay: 150">
         <p>
-          Autoservis Petr Tuček najdete v Malešovicích, kousek od Brna a Pohořelic. Staráme se o osobní automobily všech
-          značek a nejvíc zkušeností máme s vozy BMW a koncernu VW.
+          Autoservis Petr Tuček najdete v Malešovicích, kousek od Brna a Pohořelic. Staráme se o osobní i transportní vozy
+          značek VW Group.
         </p>
         <p>
-          Zakládáme si na poctivé práci a otevřené domluvě. Každé auto, které k nám přijede, bereme, jako by bylo naše.
+          Zakládáme si na poctivé práci a otevřené domluvě. Ke každému autu, které k nám přijede, máme individuální přístup.
         </p>
       </div>
 

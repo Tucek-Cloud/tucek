@@ -1,5 +1,5 @@
 ---
-title: Autoservis a pravidelná údržba
+title: Servis a pravidelná údržba
 short: Servis a údržba
 teaser: Pravidelné prohlídky a výměny provozních náplní podle předpisu výrobce.
 description: Pravidelný servis a údržba automobilů v Malešovicích u Brna. Servisní prohlídky, výměna oleje a filtrů podle předpisu výrobce. Objednejte se.
@@ -11,6 +11,8 @@ highlights:
   - Výměna oleje a filtrů
   - Kontrola provozních náplní
   - Kontrola brzd, podvozku a osvětlení
+  - Zprostředkování STK
+  - Seřízení světel
 ---
 
 <!-- TODO: ověřit s klientem přesný rozsah prací -->
@@ -22,6 +24,8 @@ Pravidelná údržba je nejlevnější způsob, jak předejít drahým opravám.
 - výměnu motorového oleje a filtrů podle servisního plánu,
 - kontrolu a doplnění provozních náplní,
 - kontrolu brzdové soustavy, podvozku a osvětlení,
+- zprostředkování STK,
+- seřízení světel,
 - zápis o provedených pracích.
 
 ## Jak to probíhá

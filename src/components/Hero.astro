@@ -1,15 +1,17 @@
 ---
 import { Picture } from 'astro:assets';
-import heroImg from '../assets/placeholder/hero-bmw.jpg';
+import heroImg from '../assets/placeholder/hero-dilna.png';
 import { site, primaryPhone, fullAddress } from '../config/site';
 import Icon from './Icon.astro';
+import BrandsMarquee from './BrandsMarquee.astro';
 ---
 
 <section id="uvod" class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink-950" aria-labelledby="hero-title">
   <div class="absolute inset-0 -z-10" data-parallax>
     <Picture
       src={heroImg}
-      alt="Tmavé BMW v přítmí dílny – Autoservis Petr Tuček"
+      alt="Interiér dílny Autoservisu Petr Tuček"
+      width={2400}
       formats={['avif', 'webp']}
       layout="full-width"
       priority
@@ -72,9 +74,10 @@ import Icon from './Icon.astro';
         <Icon name="car" class="shrink-0 text-brand-500" />
         <div>
           <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-steel-400">Specializace</p>
-          <p class="mt-0.5 text-sm text-white">BMW · koncern VW</p>
+          <p class="mt-0.5 text-sm text-white">VW Group</p>
         </div>
       </li>
     </ul>
   </div>
+  <BrandsMarquee />
 </section>

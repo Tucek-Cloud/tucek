@@ -2,7 +2,7 @@
 title: Diagnostika vozidel
 short: Diagnostika
 teaser: Počítačová diagnostika a přesné určení závady dřív, než se začne měnit.
-description: Počítačová diagnostika vozidel v Malešovicích u Brna. Čtení a vyhodnocení chybových kódů, hledání příčin závad. BMW, VW, Škoda, Audi a další.
+description: Počítačová diagnostika vozidel v Malešovicích u Brna. Čtení a vyhodnocení chybových kódů, hledání příčin závad. VW, Škoda, Audi a další.
 order: 4
 image: ../../assets/placeholder/diagnostika.jpg
 imageAlt: Diagnostický konektor OBD připravený k připojení k vozidlu

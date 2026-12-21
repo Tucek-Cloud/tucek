@@ -1,6 +1,6 @@
 # Autoservis Petr Tuček – web
 
-Prémiový, rychlý web autoservisu (Mapetoucan cars s.r.o., provozovna Malešovice 113).
+Prémiový, rychlý web autoservisu (Petr Tuček, IČO 05082731, provozovna Malešovice 113).
 
 **Stack:** [Astro 7](https://astro.build) · Tailwind CSS 4 · TypeScript · Vercel (statické stránky + 1 serverless endpoint) · Resend (e-maily z formuláře).
 
@@ -65,7 +65,7 @@ JSON-LD `AutoRepair` (adresa, GPS, otevírací doba, telefony, IČO/DIČ, oblast
 - [ ] **Fotky** – nahradit placeholdery v `src/assets/placeholder/` reálnými fotkami dílny, týmu a prací
       (stačí soubor se stejným názvem, nebo upravit importy). Placeholdery pochází z [Unsplash](https://unsplash.com/license).
 - [ ] **E-mail servisu** → `site.email` v `src/config/site.ts`
-- [ ] **Otevírací doba** – ověřit (nyní předpoklad Po–Pá 9:00–18:00, víkend zavřeno)
+- [ ] **Otevírací doba** – ověřit (nyní předpoklad Po–Pá 8:00–17:00, víkend zavřeno)
 - [ ] **Sociální sítě / Google profil** → `site.social`
 - [ ] **Text „O nás“** – skutečný příběh a tým (`src/components/About.astro`)
 - [ ] **Rozsah služeb** – ověřit texty v `src/content/sluzby/*.md` (každý soubor má poznámku TODO)

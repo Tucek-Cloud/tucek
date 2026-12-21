@@ -10,6 +10,9 @@ const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://www.autoservis-tucek.cz
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'never',
+  redirects: {
+    '/specializace-bmw-vw': { status: 301, destination: '/specializace-vw' },
+  },
   compressHTML: true,
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   image: {

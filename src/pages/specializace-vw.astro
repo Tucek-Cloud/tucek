@@ -4,25 +4,13 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import heroImg from '../assets/placeholder/bmw-svetla.jpg';
-import bmw from '../assets/placeholder/bmw-cerne.jpg';
 import vw from '../assets/placeholder/vw-golf.jpg';
 import { primaryPhone } from '../config/site';
 
 const blocks = [
   {
-    id: 'bmw',
-    title: 'BMW',
-    img: bmw,
-    alt: 'Černé BMW před dílnou',
-    text: [
-      'Vozy BMW k nám jezdí nejčastěji. Známe jejich techniku, servisní postupy i slabá místa jednotlivých motorizací – a víme, na co se při servisu zaměřit.',
-      'Postaráme se o pravidelný servis, diagnostiku, opravy podvozku, motoru i elektroinstalace.',
-    ],
-  },
-  {
     id: 'vw',
-    title: 'Koncern VW',
+    title: 'VW Group',
     img: vw,
     alt: 'Volkswagen Golf v garáži',
     text: [
@@ -34,16 +22,16 @@ const blocks = [
 ---
 
 <Base
-  title="Specializace BMW a koncern VW"
-  description="Servis a opravy BMW, Volkswagen, Škoda, Audi, SEAT a Cupra v Malešovicích u Brna. Diagnostika, údržba i opravy od mechaniků, kteří tyto vozy znají."
+  title="Specializace VW Group"
+  description="Servis a opravy Volkswagen, Škoda, Audi, SEAT a Cupra v Malešovicích u Brna. Diagnostika, údržba i opravy od mechaniků, kteří tyto vozy znají."
 >
   <PageHero
     eyebrow="Specializace"
-    title="BMW a koncern VW."
+    title="VW Group."
     accent="Známe je do detailu."
-    lead="Opravujeme osobní automobily všech značek. Nejvíce zkušeností ale máme s vozy BMW a koncernu Volkswagen."
-    image={heroImg}
-    imageAlt="Světla BMW ve tmě"
+    lead="Opravujeme osobní automobily všech značek. Nejvíce zkušeností ale máme s vozy VW Group."
+    image={vw}
+    imageAlt="Volkswagen Golf v garáži"
     breadcrumbs={[{ label: 'Úvod', href: '/' }, { label: 'Specializace' }]}
   />
 
@@ -70,5 +58,5 @@ const blocks = [
     ))
   }
 
-  <CtaBand title="Jezdíte BMW nebo VW?" text="Ozvěte se nám – rádi poradíme s údržbou i řešením konkrétní závady." />
+  <CtaBand title="Jezdíte vozem VW Group?" text="Ozvěte se nám – rádi poradíme s údržbou i řešením konkrétní závady." />
 </Base>

@@ -1,7 +1,7 @@
 ---
 title: Pneuservis
 short: Pneuservis
-teaser: Přezutí, montáž a vyvážení kol – rychle a bez zbytečného čekání.
+teaser: Přezutí, montáž a vyvážení kol – kvalitně a bez zbytečného čekání.
 description: Pneuservis v Malešovicích u Brna – sezónní přezutí, montáž a vyvážení kol osobních automobilů. Objednejte se na termín.
 order: 3
 image: ../../assets/placeholder/pneuservis.jpg

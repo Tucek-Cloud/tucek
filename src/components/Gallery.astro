@@ -6,7 +6,7 @@ import Icon from './Icon.astro';
 const items = await Promise.all(
   gallery.map(async (g) => ({
     ...g,
-    full: (await getImage({ src: g.src, width: 1800, format: 'webp', quality: 75 })).src,
+    full: (await getImage({ src: g.src, width: 1800, ...(g.aspectRatio && { height: Math.round(1800 / g.aspectRatio) }), format: 'webp', quality: 75 })).src,
   })),
 );
 ---
@@ -40,6 +40,8 @@ const items = await Promise.all(
               <Image
                 src={g.src}
                 alt={g.alt}
+                width={g.aspectRatio ? 800 : undefined}
+                height={g.aspectRatio ? Math.round(800 / g.aspectRatio) : undefined}
                 widths={[400, 600, 800]}
                 sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 100vw"
                 quality={60}

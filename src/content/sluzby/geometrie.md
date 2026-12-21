@@ -4,8 +4,8 @@ short: Geometrie
 teaser: Měření a seřízení geometrie pro přímý směr jízdy a rovnoměrné sjíždění pneu.
 description: Měření a seřízení geometrie náprav v Malešovicích u Brna. Přímý směr jízdy, rovnoměrné opotřebení pneumatik a bezpečné řízení.
 order: 6
-image: ../../assets/placeholder/geometrie.jpg
-imageAlt: Detail kola a pneumatiky osobního automobilu
+image: ../../assets/placeholder/geometrie-auto.png
+imageAlt: Automobil při měření geometrie náprav
 highlights:
   - Měření geometrie náprav
   - Seřízení sbíhavosti

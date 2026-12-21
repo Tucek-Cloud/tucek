@@ -6,14 +6,14 @@
 export const site = {
   brand: 'Autoservis Petr Tuček',
   shortName: 'Autoservis Tuček',
-  legalName: 'Mapetoucan cars s.r.o.',
+  legalName: 'Petr Tuček',
   tagline: 'Precizní servis. Bez kompromisů.',
   description:
-    'Autoservis Petr Tuček v Malešovicích u Brna – servis a opravy automobilů, pneuservis, diagnostika, klimatizace, geometrie a autoelektrika. Specializace na BMW a koncern VW.',
+    'Autoservis Petr Tuček v Malešovicích u Brna – servis a opravy automobilů, pneuservis, diagnostika, klimatizace, geometrie a autoelektrika. Specializace na vozy VW Group.',
 
-  ico: '19348070',
-  dic: 'CZ19348070',
-  registeredOffice: 'Okružní 433/1, Lesná, 638 00 Brno',
+  ico: '05082731',
+  dic: 'CZ05082731',
+  registeredOffice: 'Malešovice 113, 664 65 Malešovice',
 
   /** Provozovna – dílna */
   address: {
@@ -32,14 +32,14 @@ export const site = {
   /** TODO: doplnit e-mail servisu. Dokud je prázdný, na webu se nezobrazuje. */
   email: '',
 
-  /** TODO: ověřit – předpokládáme Po–Pá 9:00–18:00, víkend zavřeno. */
+  /** TODO: ověřit – předpokládáme Po–Pá 8:00–17:00, víkend zavřeno. */
   hours: [
     {
       days: 'Pondělí – Pátek',
-      time: '9:00 – 18:00',
+      time: '8:00 – 17:00',
       schemaDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
+      opens: '08:00',
+      closes: '17:00',
     },
     { days: 'Sobota – Neděle', time: 'Zavřeno', schemaDays: [], opens: '', closes: '' },
   ],

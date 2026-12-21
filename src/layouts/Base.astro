@@ -5,7 +5,7 @@ import { site, fullAddress } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
-import ogSource from '../assets/placeholder/hero-bmw.jpg';
+import ogSource from '../assets/placeholder/vw-golf.jpg';
 
 interface Props {
   title?: string;
@@ -58,7 +58,7 @@ const autoRepair = {
     .filter((h) => h.schemaDays.length)
     .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.schemaDays, opens: h.opens, closes: h.closes })),
   areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
-  knowsAbout: ['BMW', 'Volkswagen', 'Škoda', 'Audi', 'SEAT', 'Cupra'],
+  knowsAbout: ['Volkswagen', 'Škoda', 'Audi', 'SEAT', 'Cupra'],
   sameAs: Object.values(site.social).filter(Boolean),
 };
 
