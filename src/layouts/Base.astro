@@ -4,6 +4,7 @@ import { getImage } from 'astro:assets';
 import { site, fullAddress } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import MobileBar from '../components/MobileBar.astro';
 import ogSource from '../assets/placeholder/vw-golf.jpg';
 
@@ -71,6 +72,38 @@ const ld = [autoRepair, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {
+      import.meta.env.PROD && (
+        <>
+          {/* Google Consent Mode v2: bez souhlasu (viz CookieConsent) Google neukládá cookies. */}
+          <script is:inline>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              wait_for_update: 500,
+            });
+            try {
+              var c = JSON.parse(localStorage.getItem('cookie-consent'));
+              if (c && c.v === 1 && Date.now() - c.ts < 31536000000) {
+                var ads = c.ads ? 'granted' : 'denied';
+                gtag('consent', 'update', {
+                  analytics_storage: c.analytics ? 'granted' : 'denied',
+                  ad_storage: ads,
+                  ad_user_data: ads,
+                  ad_personalization: ads,
+                });
+              }
+            } catch (e) {}
+            gtag('js', new Date());
+          </script>
+          <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-MMGS3X52" />
+        </>
+      )
+    }
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -124,6 +157,7 @@ const ld = [autoRepair, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
     </main>
     <Footer />
     <MobileBar />
+    {import.meta.env.PROD && <CookieConsent />}
 
     <script>
       import '../scripts/ui';

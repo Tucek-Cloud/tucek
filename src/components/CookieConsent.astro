@@ -1,0 +1,95 @@
+---
+// Cookie lišta pro Google Tag Manager (Consent Mode v2).
+// Výchozí stav „zamítnuto“ a načtení uložené volby řeší inline skript v hlavičce (Base.astro).
+---
+
+<div
+  id="cookie-consent"
+  class="fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-50 hidden px-3 pb-3 sm:px-5 sm:pb-5 lg:bottom-0"
+  role="dialog"
+  aria-modal="false"
+  aria-labelledby="cookie-consent-title"
+>
+  <div class="mx-auto max-w-3xl border border-white/10 bg-ink-950/97 p-5 text-sm text-steel-200 shadow-2xl backdrop-blur-xl sm:p-6">
+    <h2 id="cookie-consent-title" class="font-display text-lg font-semibold uppercase tracking-[0.08em] text-white">
+      Cookies
+    </h2>
+    <p class="mt-2 leading-relaxed">
+      Rádi bychom s vaším souhlasem použili analytické a marketingové cookies (Google), abychom věděli, jak web používáte,
+      a mohli ho zlepšovat. Bez souhlasu je nepoužijeme. Volbu můžete kdykoli změnit v patičce webu.
+      <a href="/ochrana-osobnich-udaju" class="underline underline-offset-2 hover:text-white">Více informací</a>
+    </p>
+
+    <fieldset data-cc-details hidden class="mt-4 space-y-3 border-t border-white/10 pt-4">
+      <legend class="sr-only">Nastavení cookies</legend>
+      <label class="flex items-start gap-3">
+        <input type="checkbox" checked disabled class="mt-0.5 size-4 accent-brand" />
+        <span><strong class="text-white">Nezbytné</strong> – pro fungování webu, vždy aktivní.</span>
+      </label>
+      <label class="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" data-cc-analytics class="mt-0.5 size-4 accent-brand" />
+        <span><strong class="text-white">Analytické</strong> – měření návštěvnosti (Google Analytics).</span>
+      </label>
+      <label class="flex cursor-pointer items-start gap-3">
+        <input type="checkbox" data-cc-ads class="mt-0.5 size-4 accent-brand" />
+        <span><strong class="text-white">Marketingové</strong> – měření a cílení reklamy (Google Ads).</span>
+      </label>
+    </fieldset>
+
+    <div class="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
+      <button type="button" data-cc-toggle class="btn btn-ghost min-h-11 text-sm">Nastavit</button>
+      <button type="button" data-cc-save hidden class="btn btn-ghost min-h-11 text-sm">Uložit výběr</button>
+      <button type="button" data-cc-reject class="btn btn-ghost min-h-11 text-sm">Odmítnout</button>
+      <button type="button" data-cc-accept class="btn btn-primary min-h-11 text-sm">Přijmout vše</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { CONSENT_KEY, applyConsent, readConsent, type Consent } from '../scripts/consent';
+
+  const root = document.getElementById('cookie-consent');
+  if (root) {
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const details = q<HTMLFieldSetElement>('[data-cc-details]');
+    const analytics = q<HTMLInputElement>('[data-cc-analytics]');
+    const ads = q<HTMLInputElement>('[data-cc-ads]');
+    const toggle = q<HTMLButtonElement>('[data-cc-toggle]');
+    const save = q<HTMLButtonElement>('[data-cc-save]');
+
+    const open = (withDetails = false) => {
+      const current = readConsent();
+      analytics.checked = current?.analytics ?? false;
+      ads.checked = current?.ads ?? false;
+      details.hidden = !withDetails;
+      save.hidden = !withDetails;
+      toggle.hidden = withDetails;
+      root.classList.remove('hidden');
+    };
+
+    const decide = (c: Omit<Consent, 'v' | 'ts'>) => {
+      const consent: Consent = { v: 1, ts: Date.now(), ...c };
+      try {
+        localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
+      } catch {
+        /* localStorage nemusí být dostupný (anonymní režim) */
+      }
+      applyConsent(consent);
+      root.classList.add('hidden');
+    };
+
+    toggle.addEventListener('click', () => open(true));
+    save.addEventListener('click', () => decide({ analytics: analytics.checked, ads: ads.checked }));
+    q('[data-cc-reject]').addEventListener('click', () => decide({ analytics: false, ads: false }));
+    q('[data-cc-accept]').addEventListener('click', () => decide({ analytics: true, ads: true }));
+
+    document.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('[data-cookie-settings]')) {
+        e.preventDefault();
+        open(true);
+      }
+    });
+
+    if (!readConsent()) open();
+  }
+</script>
