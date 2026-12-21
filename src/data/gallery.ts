@@ -1,5 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import motorDetail from '../assets/placeholder/motor-detail.jpg';
 import mechanikDetail from '../assets/placeholder/portrait-pracovnik.jpg';
 import vykupProdej from '../assets/placeholder/Vykup-Prodej.jpg';
 import geometrie from '../assets/placeholder/geometrie-auto.jpg';
@@ -37,7 +36,6 @@ export const gallery: GalleryItem[] = [
   { src: galerie3, alt: 'Brzdový kotouč a červený třmen po sundání kola' },
   { src: galerie4, alt: 'Pohled zespodu na motor a převodovku' },
   { src: mechanikDetail, alt: 'Mechanik při práci v motorovém prostoru', aspectRatio: 3 / 4 },
-  { src: motorDetail, alt: 'Detail motorového prostoru' },
   { src: vykupProdej, alt: 'Černé Porsche v dílně', aspectRatio: 4 / 3 },
   { src: geometrie, alt: 'Automobil při měření geometrie náprav', aspectRatio: 4 / 3 },
   { src: svUpravy, alt: 'Vozidlo připojené k přístroji pro výměnu oleje v převodovce', aspectRatio: 3 / 4 },
