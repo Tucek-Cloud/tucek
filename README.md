@@ -44,7 +44,7 @@ Vyžaduje Node.js ≥ 22.23.4 (verze pro Cloudflare build je v `.node-version`).
 Formulář posílá `POST /api/booking` (JSON s JS, klasický POST bez JS → přesměrování na `/dekujeme` nebo `/objednavka-chyba`).
 Validace je sdílená (zod na serveru, lehké validátory v prohlížeči), obsahuje honeypot a jednoduchý rate-limit.
 
-**Konfigurace (Cloudflare → Workers & Pages → autoservis-tucek → Settings → Variables and Secrets)** – viz `.env.example`
+**Konfigurace (Cloudflare → Workers & Pages → tucek → Settings → Variables and Secrets)** – viz `.env.example`
 (lokálně do `.dev.vars`):
 `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL` (doména odesílatele musí být ověřená v Resendu).
 Bez nich formulář **nepředstírá úspěch** – zobrazí, že online objednávky zatím nejsou aktivní, a nabídne telefon.
