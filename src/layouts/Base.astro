@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.brand}` : `${site.brand} – autoservis Malešovice u Brna`;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const canonical = new URL(Astro.url.pathname.replace(/(\/index)?\.html$|\/$/, '') || '/', Astro.site);
 const og = await getImage({ src: ogImage, width: 1200, height: 630, format: 'jpg', fit: 'cover', quality: 80 });
 const ogUrl = new URL(og.src, Astro.site);
 

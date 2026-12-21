@@ -4,8 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
-// TODO: nahradit finální doménou (používá se pro canonical URL, sitemapu a Open Graph)
-const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://www.autoservis-tucek.cz';
+// Finální doména (canonical URL, sitemap, Open Graph)
+const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://tucekautoservis.cz';
 
 export default defineConfig({
   site: SITE_URL,

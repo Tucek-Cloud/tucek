@@ -64,8 +64,8 @@ JSON-LD `AutoRepair` (adresa, GPS, otevírací doba, telefony, IČO/DIČ, oblast
 2. Nastavit:
    - **Build command:** `npx cf build`
    - **Deploy command:** `npx cf deploy --prebuilt`
-3. V **Settings → Variables and Secrets** přidat proměnné z `.env.example`
-   (`RESEND_API_KEY` jako *Secret*; `PUBLIC_SITE_URL` také jako build proměnnou v **Settings → Build → Variables**).
+3. V **Settings → Variables and Secrets** přidat jako typ **Secret** (přežijí další deploye):
+   `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL`.
 4. Připojit doménu v **Settings → Domains & Routes**.
 
 Ruční nasazení z počítače: `npx cf deploy`.
@@ -80,5 +80,5 @@ Ruční nasazení z počítače: `npx cf deploy`.
 - [ ] **Text „O nás“** – skutečný příběh a tým (`src/components/About.astro`)
 - [ ] **Rozsah služeb** – ověřit texty v `src/content/sluzby/*.md` (každý soubor má poznámku TODO)
 - [ ] **Recenze** – vložit skutečné recenze do `src/data/reviews.ts`
-- [ ] **Doména** – `PUBLIC_SITE_URL` (výchozí `https://www.autoservis-tucek.cz` je jen předpoklad)
+- [x] **Doména** – `https://tucekautoservis.cz` (lze přepsat přes `PUBLIC_SITE_URL`)
 - [ ] **Zásady ochrany osobních údajů** – nechat zkontrolovat (`src/pages/ochrana-osobnich-udaju.astro`)
