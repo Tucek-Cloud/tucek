@@ -101,6 +101,16 @@ const ld = [autoRepair, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd])
 
     <slot name="head" />
     <script type="application/ld+json" set:html={JSON.stringify(ld.length === 1 ? ld[0] : ld)} />
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "fe2f10d8026149ae8adc2849197397df"}'
+        />
+      )
+    }
   </head>
   <body class="pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
     <a
