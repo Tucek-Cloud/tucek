@@ -2,18 +2,19 @@
 
 Prémiový, rychlý web autoservisu (Petr Tuček, IČO 05082731, provozovna Malešovice 113).
 
-**Stack:** [Astro 7](https://astro.build) · Tailwind CSS 4 · TypeScript · Vercel (statické stránky + 1 serverless endpoint) · Resend (e-maily z formuláře).
+**Stack:** [Astro 7](https://astro.build) · Tailwind CSS 4 · TypeScript · Cloudflare Workers (statické stránky + 1 serverový endpoint) · Resend (e-maily z formuláře).
 
 ## Spuštění
 
 ```bash
 npm install
 npm run dev        # http://localhost:4321
-npm run build      # produkční build (.vercel/output)
+npm run build      # produkční build (.cloudflare/output)
+npm run preview    # náhled buildu v runtime Cloudflare Workers
 npx astro check    # typová kontrola
 ```
 
-Vyžaduje Node.js ≥ 22.
+Vyžaduje Node.js ≥ 22.23.4 (verze pro Cloudflare build je v `.node-version`).
 
 ## Struktura
 
@@ -26,7 +27,8 @@ Vyžaduje Node.js ≥ 22.
 | `src/components/` | Sekce webu (Hero, Services, Specialization, WhyUs, Process, About, Reviews, Gallery, Contact…) |
 | `src/styles/global.css` | Design systém – barvy, typografie, tlačítka, animace |
 | `src/lib/booking/` | Zpracování objednávek (validace, rozhraní `BookingProvider`, implementace Resend) |
-| `src/pages/api/booking.ts` | Serverless endpoint formuláře |
+| `src/pages/api/booking.ts` | Serverový endpoint formuláře (běží jako Cloudflare Worker) |
+| `cloudflare.config.ts` | Konfigurace Workeru (název, compatibility date, bindingy) |
 | `src/assets/brand/` | Logo (SVG, text převedený na křivky; černé části = `currentColor`) |
 | `brand/` | Originální podklady od klienta (logo, fotky) |
 
@@ -42,7 +44,8 @@ Vyžaduje Node.js ≥ 22.
 Formulář posílá `POST /api/booking` (JSON s JS, klasický POST bez JS → přesměrování na `/dekujeme` nebo `/objednavka-chyba`).
 Validace je sdílená (zod na serveru, lehké validátory v prohlížeči), obsahuje honeypot a jednoduchý rate-limit.
 
-**Konfigurace (Vercel → Settings → Environment Variables)** – viz `.env.example`:
+**Konfigurace (Cloudflare → Workers & Pages → autoservis-tucek → Settings → Variables and Secrets)** – viz `.env.example`
+(lokálně do `.dev.vars`):
 `RESEND_API_KEY`, `BOOKING_TO_EMAIL`, `BOOKING_FROM_EMAIL` (doména odesílatele musí být ověřená v Resendu).
 Bez nich formulář **nepředstírá úspěch** – zobrazí, že online objednávky zatím nejsou aktivní, a nabídne telefon.
 
@@ -54,11 +57,18 @@ Bez nich formulář **nepředstírá úspěch** – zobrazí, že online objedn�
 Title/description pro každou stránku, canonical, Open Graph, `sitemap-index.xml`, `robots.txt`,
 JSON-LD `AutoRepair` (adresa, GPS, otevírací doba, telefony, IČO/DIČ, oblast působnosti) a `Service` + `BreadcrumbList` na podstránkách.
 
-## Nasazení (Vercel)
+## Nasazení (Cloudflare Workers)
 
-1. Importovat repozitář do Vercelu (framework se detekuje automaticky).
-2. Nastavit proměnné z `.env.example` (včetně `PUBLIC_SITE_URL`).
-3. Připojit doménu.
+1. Cloudflare → **Workers & Pages → Create application → Import a repository** a vybrat tento repozitář
+   (jde o **Worker**, ne o Cloudflare Pages – Pages už Astro adaptér nepodporuje).
+2. Nastavit:
+   - **Build command:** `npx cf build`
+   - **Deploy command:** `npx cf deploy --prebuilt`
+3. V **Settings → Variables and Secrets** přidat proměnné z `.env.example`
+   (`RESEND_API_KEY` jako *Secret*; `PUBLIC_SITE_URL` také jako build proměnnou v **Settings → Build → Variables**).
+4. Připojit doménu v **Settings → Domains & Routes**.
+
+Ruční nasazení z počítače: `npx cf deploy`.
 
 ## TODO – doplnit od klienta
 

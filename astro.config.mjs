@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import vercel from '@astrojs/vercel';
+import cloudflare from '@astrojs/cloudflare';
 import sitemap from '@astrojs/sitemap';
 
 // TODO: nahradit finální doménou (používá se pro canonical URL, sitemapu a Open Graph)
@@ -10,6 +10,8 @@ const SITE_URL = process.env.PUBLIC_SITE_URL ?? 'https://www.autoservis-tucek.cz
 export default defineConfig({
   site: SITE_URL,
   trailingSlash: 'never',
+  // Cloudflare servíruje `stranka.html` jako `/stranka` bez přesměrování na lomítko.
+  build: { format: 'file' },
   redirects: {
     '/specializace-bmw-vw': { status: 301, destination: '/specializace-vw' },
   },
@@ -31,7 +33,7 @@ export default defineConfig({
   vite: {
     plugins: [tailwindcss()],
   },
-  adapter: vercel({ imageService: false }),
+  adapter: cloudflare({ imageService: 'compile' }),
   integrations: [
     sitemap({
       filter: (page) => !['/dekujeme', '/objednavka-chyba', '/404'].some((p) => page.includes(p)),
